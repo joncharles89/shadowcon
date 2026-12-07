@@ -1,5 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
-import { escapeHtml } from '/js/utils.js';
+import { escapeHtml, reportError } from '/js/utils.js';
 import { openModal, closeModal } from '/js/admin-modal.js';
 import { buildHistory, validatePairing, getValidOpponents } from '/js/pairing-rules.js';
 
@@ -148,7 +148,9 @@ export async function renderPairingsTable(eventId, roundNumber) {
 
     container.querySelectorAll("[data-delete]").forEach(btn => {
         btn.addEventListener("click", async () => {
-            await supabase.from("event_pairings").delete().eq("id", btn.dataset.delete);
+            if (!confirm("Delete this pairing? This cannot be undone.")) return;
+            const { error } = await supabase.from("event_pairings").delete().eq("id", btn.dataset.delete);
+            if (reportError(error, "delete the pairing")) return;
             renderPairingsTable(eventId, roundNumber);
         });
     });
@@ -281,7 +283,7 @@ export async function showCreatePairingModal(eventId, roundNumber) {
             return;
         }
 
-        await supabase.from("event_pairings").insert({
+        const { error: insertError } = await supabase.from("event_pairings").insert({
             event_id: eventId,
             round_number: roundNumber,
             table_name: table.name,
@@ -290,11 +292,7 @@ export async function showCreatePairingModal(eventId, roundNumber) {
             player2_id: player2.id
         });
 
-        document.getElementById("randomiseAutoPair").onclick = () => {
-            window.autoPairRandomise = true;
-            closeModal();
-            autoPair(eventId, roundNumber);
-        };
+        if (reportError(insertError, "create the pairing")) return;
 
         closeModal();
         renderPairingsTable(eventId, roundNumber);
@@ -413,7 +411,7 @@ export async function showEditPairingModal(pairingId, eventId, roundNumber) {
             return;
         }
 
-        await supabase
+        const { error: updateError } = await supabase
             .from("event_pairings")
             .update({
                 table_name: table.name,
@@ -425,6 +423,8 @@ export async function showEditPairingModal(pairingId, eventId, roundNumber) {
                 locked: document.getElementById("edit-locked").value === "true"
             })
             .eq("id", pairingId);
+
+        if (reportError(updateError, "save the pairing")) return;
 
         closeModal();
         renderPairingsTable(eventId, roundNumber);
@@ -548,7 +548,8 @@ function showAutoPairPreviewModal(
             player2_id: p.player2_id
         }));
 
-        await supabase.from("event_pairings").insert(cleanPairings);
+        const { error } = await supabase.from("event_pairings").insert(cleanPairings);
+        if (reportError(error, "save the auto-pairings")) return;
         closeModal();
         renderPairingsTable(eventId, roundNumber);
     };
@@ -583,7 +584,6 @@ export async function autoPair(eventId, roundNumber) {
         shuffle(shuffledPlayers);
 
         result = attemptPairing(shuffledPlayers, tables, allPairings, roundNumber);
-        console.log(result);
 
         if (result.unpaired.length === 0) {
             break; // success

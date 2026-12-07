@@ -112,19 +112,16 @@ function openVotingEditModal(id, config) {
             message: message || null
         };
 
-        console.log("🔍 PATCH Debug — ID:", id);
-        console.log("🔍 PATCH Debug — Payload:", payload);
 
         const { data, error } = await supabase
             .from("voting_config")
             .update(payload)
             .eq("id", id);
 
-        console.log("🔍 PATCH Debug — Response Data:", data);
-        console.log("🔍 PATCH Debug — Response Error:", error);
 
         if (error) {
-            alert("Supabase rejected the update. Check console for details.");
+            console.error("Voting config update failed:", error);
+            alert(`Could not save voting config: ${error.message}`);
             return;
         }
 

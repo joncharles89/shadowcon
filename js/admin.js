@@ -1,5 +1,6 @@
 import { supabase } from '/js/supabaseClient.js';
 import { escapeHtml } from '/js/utils.js';
+import { checkIfAdmin } from '/js/auth.js';
 import { renderPairingsTable, showCreatePairingModal, autoPair } from '/js/admin-pairings.js';
 import { renderTeamsAdmin } from '/js/admin-teams.js';
 import { renderPlayersAdmin } from '/js/admin-players.js';
@@ -18,7 +19,6 @@ export async function initAdmin() {
     const mobileMenu = document.getElementById("adminMobileMenu");
     const mobileItems = mobileMenu ? mobileMenu.querySelectorAll('button') : [];
 
-    console.log("📱 Mobile admin items found:", mobileItems.length);
 
     const params = new URLSearchParams(window.location.search);
     currentEventId = params.get("event") || null;
@@ -58,7 +58,6 @@ export async function initAdmin() {
 
     mobileItems.forEach(btn => {
         btn.addEventListener('click', () => {
-            console.log("📱 Mobile admin click:", btn.dataset.section);
             activate(btn.dataset.section);
             mobileMenu.style.display = "none";
         });
@@ -182,6 +181,12 @@ async function loadLeagueTab() {
     await renderLeagueAdmin(currentEventId);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    // Non-admins are sent away. (Real protection is the database's RLS rules;
+    // this just stops non-admins seeing a broken dashboard.)
+    if (!(await checkIfAdmin())) {
+        window.location.replace("/index.html");
+        return;
+    }
     initAdmin();
 });

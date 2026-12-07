@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { CURRENT_EVENT_ID } from '/js/config.js';
 import { escapeHtml } from '/js/utils.js';
 import { getUser } from '/js/auth.js';
 import { checkIfAdmin } from '/js/auth.js';
@@ -8,7 +9,7 @@ import { checkIfAdmin } from '/js/auth.js';
  * Set this to the UUID of the event shown on this page.
  * Alternatively, use ?event_id=<UUID> in the page URL.
  */
-const DEFAULT_EVENT_ID = "369a1d4a-283f-41d6-bfc2-f83cee4b7818";
+const DEFAULT_EVENT_ID = CURRENT_EVENT_ID;
 
 const TEAM_ICONS = {
     "rebels": "/img/factions/Rebels.svg",

@@ -2,7 +2,6 @@ import { supabase } from '/js/supabaseClient.js';
 import { escapeHtml } from '/js/utils.js';
 import { getUser, logout } from '/js/auth.js';
 
-const currentEventId = "369a1d4a-283f-41d6-bfc2-f83cee4b7818"; 
 
 export async function loadProfile() {
     const root = document.getElementById('profile-root');
@@ -73,7 +72,7 @@ export async function loadProfile() {
             ` : `
                 <div class="profile-field">
                     <strong>No profile data found.</strong><br>
-                    Create a 'profiles' table to store user info.
+                    Use Update Profile below to add your name and army.
                 </div>
             `}
 

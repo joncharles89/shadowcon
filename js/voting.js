@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { CURRENT_EVENT_ID } from '/js/config.js';
 import { getUser } from '/js/auth.js';
 
 /* ============================================================
@@ -8,7 +9,7 @@ import { getUser } from '/js/auth.js';
 const root = document.getElementById('voting-root');
 let currentUser = null;
 let players = [];
-let currentEventId = "369a1d4a-283f-41d6-bfc2-f83cee4b7818"; // You will set this per event
+let currentEventId = CURRENT_EVENT_ID;
 let votingConfig = {};
 
 
@@ -44,8 +45,6 @@ let votingConfig = {};
    ============================================================ */
 
 async function loadPlayers() {
-    // TODO: Set currentEventId based on your event system
-    currentEventId = "369a1d4a-283f-41d6-bfc2-f83cee4b7818"; // Kalla Reborn
 
     const { data } = await supabase
         .from('v_event_players')

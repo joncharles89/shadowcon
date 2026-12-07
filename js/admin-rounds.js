@@ -104,7 +104,6 @@ async function openEditModal(roundId) {
 
         const newEnd = new Date(input).toISOString();
 
-        console.log("Saving new end time:", newEnd, "for round ID:", roundId);
 
         const { error: updateError } = await supabase
             .from("event_rounds")

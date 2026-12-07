@@ -1,5 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
-import { escapeHtml } from '/js/utils.js';
+import { escapeHtml, reportError } from '/js/utils.js';
 import { openModal, closeModal } from '/js/admin-modal.js';
 
 export async function renderTeamsAdmin() {
@@ -69,11 +69,10 @@ function openTeamEditModal(teamId, teams) {
 
         if (!name) return;
 
-        if (teamId) {
-            await supabase.from("teams").update({ name }).eq("id", teamId);
-        } else {
-            await supabase.from("teams").insert({ name });
-        }
+        const { error } = teamId
+            ? await supabase.from("teams").update({ name }).eq("id", teamId)
+            : await supabase.from("teams").insert({ name });
+        if (reportError(error, "save the team")) return;
 
         closeModal();
         renderTeamsAdmin();

@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { CURRENT_EVENT_ID } from '/js/config.js';
 import { escapeHtml } from '/js/utils.js';
 
 const TEAM_ICONS = {
@@ -26,7 +27,7 @@ function getRegionIcon(regionName) {
 function getEventFromURL() {
     const params = new URLSearchParams(window.location.search);
     const eventid = params.get("event");
-    return eventid ? eventid : "369a1d4a-283f-41d6-bfc2-f83cee4b7818";
+    return eventid || CURRENT_EVENT_ID;
 }
 
 function getRoundFromURL() {

@@ -12,3 +12,14 @@ export function escapeHtml(value) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
 }
+
+/**
+ * Show a failed Supabase write to the admin instead of failing silently.
+ * Returns true if there was an error, so callers can `if (reportError(...)) return;`
+ */
+export function reportError(error, action = 'save changes') {
+    if (!error) return false;
+    console.error(`Could not ${action}:`, error);
+    alert(`Could not ${action}: ${error.message || 'unknown error'}`);
+    return true;
+}

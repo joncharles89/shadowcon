@@ -1,5 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
-import { escapeHtml } from '/js/utils.js';
+import { escapeHtml, reportError } from '/js/utils.js';
 import { openModal, closeModal } from '/js/admin-modal.js';
 
 /* ============================================================
@@ -159,7 +159,9 @@ export async function renderVotingAdmin(eventId) {
 
     root.querySelectorAll("[data-delete-coolest]").forEach(btn => {
         btn.onclick = async () => {
-            await supabase.from("coolest_army_votes").delete().eq("id", btn.dataset.deleteCoolest);
+            if (!confirm("Delete this Coolest Army vote? This cannot be undone.")) return;
+            const { error } = await supabase.from("coolest_army_votes").delete().eq("id", btn.dataset.deleteCoolest);
+            if (reportError(error, "delete the vote")) return;
             renderVotingAdmin(eventId);
         };
     });
@@ -177,7 +179,9 @@ export async function renderVotingAdmin(eventId) {
 
     root.querySelectorAll("[data-delete-favourite]").forEach(btn => {
         btn.onclick = async () => {
-            await supabase.from("favourite_coplayer_votes").delete().eq("id", btn.dataset.deleteFavourite);
+            if (!confirm("Delete this Favourite Co-Player vote? This cannot be undone.")) return;
+            const { error } = await supabase.from("favourite_coplayer_votes").delete().eq("id", btn.dataset.deleteFavourite);
+            if (reportError(error, "delete the vote")) return;
             renderVotingAdmin(eventId);
         };
     });
@@ -265,11 +269,10 @@ async function openCoolestModal(id, players, eventId, preselectVoterId = null) {
             rank3_player_id: document.getElementById("vote-r3").value
         };
 
-        if (id) {
-            await supabase.from("coolest_army_votes").update(payload).eq("id", id);
-        } else {
-            await supabase.from("coolest_army_votes").insert(payload);
-        }
+        const { error } = id
+            ? await supabase.from("coolest_army_votes").update(payload).eq("id", id)
+            : await supabase.from("coolest_army_votes").insert(payload);
+        if (reportError(error, "save the vote")) return;
 
         closeModal();
         renderVotingAdmin(eventId);
@@ -338,11 +341,10 @@ async function openFavouriteModal(id, players, eventId, preselectVoterId = null)
             choice2_player_id: document.getElementById("vote-c2").value
         };
 
-        if (id) {
-            await supabase.from("favourite_coplayer_votes").update(payload).eq("id", id);
-        } else {
-            await supabase.from("favourite_coplayer_votes").insert(payload);
-        }
+        const { error } = id
+            ? await supabase.from("favourite_coplayer_votes").update(payload).eq("id", id)
+            : await supabase.from("favourite_coplayer_votes").insert(payload);
+        if (reportError(error, "save the vote")) return;
 
         closeModal();
         renderVotingAdmin(eventId);

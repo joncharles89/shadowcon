@@ -1,5 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
-import { escapeHtml } from '/js/utils.js';
+import { escapeHtml, reportError } from '/js/utils.js';
 import { openModal, closeModal } from '/js/admin-modal.js';
 
 export async function renderPlayersAdmin() {
@@ -97,13 +97,15 @@ function openPlayerEditModal(playerId, players, teams) {
         const teamId = document.getElementById("edit-team").value || null;
         const enabled = document.getElementById("edit-enabled").value === "true";
 
-        await supabase.from("profiles").update({
+        const { error } = await supabase.from("profiles").update({
             name,
             army_name: army,
             team_id: teamId,
             enabled,
             updated_at: new Date()
         }).eq("id", playerId);
+
+        if (reportError(error, "save the player")) return;
 
         closeModal();
         renderPlayersAdmin();
