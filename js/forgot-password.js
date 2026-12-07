@@ -17,7 +17,7 @@ export function initForgotPasswordForm() {
         message.style.color = "#c7a96b";
 
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-            redirectTo: `${window.location.origin}/pages/reset-password.html`
+            redirectTo: 'https://www.shadowcon.co.uk/pages/reset-password.html'
         });
 
         if (error) {
