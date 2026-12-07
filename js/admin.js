@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { escapeHtml } from '/js/utils.js';
 import { renderPairingsTable, showCreatePairingModal, autoPair } from '/js/admin-pairings.js';
 import { renderTeamsAdmin } from '/js/admin-teams.js';
 import { renderPlayersAdmin } from '/js/admin-players.js';
@@ -93,7 +94,7 @@ async function loadPairingsTab() {
                 <select id="eventSelect" class="admin-select">
                     ${events.map(ev => `
                         <option value="${ev.id}" ${ev.id === currentEventId ? "selected" : ""}>
-                            ${ev.name}
+                            ${escapeHtml(ev.name)}
                         </option>
                     `).join("")}
                 </select>

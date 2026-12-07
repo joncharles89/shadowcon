@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { escapeHtml } from '/js/utils.js';
 import { openModal, closeModal } from '/js/admin-modal.js';
 
 /* ============================================================
@@ -63,10 +64,10 @@ export async function renderVotingAdmin(eventId) {
                 <tbody>
                     ${coolest.map(v => `
                         <tr>
-                            <td>${v.profiles.name}</td>
-                            <td>${playerName(v.rank1_player_id)}</td>
-                            <td>${playerName(v.rank2_player_id)}</td>
-                            <td>${playerName(v.rank3_player_id)}</td>
+                            <td>${escapeHtml(v.profiles?.name)}</td>
+                            <td>${escapeHtml(playerName(v.rank1_player_id))}</td>
+                            <td>${escapeHtml(playerName(v.rank2_player_id))}</td>
+                            <td>${escapeHtml(playerName(v.rank3_player_id))}</td>
                             <td>
                                 <button class="admin-btn" data-edit-coolest="${v.id}">Edit</button>
                                 <button class="admin-btn" data-delete-coolest="${v.id}">Delete</button>
@@ -84,7 +85,7 @@ export async function renderVotingAdmin(eventId) {
                         <ul class="unpaired-list">
                             ${missingCoolest.map(p => `
                                 <li>
-                                    ${p.name}
+                                    ${escapeHtml(p.name)}
                                     <button class="admin-btn" data-add-coolest="${p.id}" style="margin-left:10px;">
                                         Add Vote
                                     </button>
@@ -110,9 +111,9 @@ export async function renderVotingAdmin(eventId) {
                 <tbody>
                     ${favourite.map(v => `
                         <tr>
-                            <td>${v.profiles.name}</td>
-                            <td>${playerName(v.choice1_player_id)}</td>
-                            <td>${playerName(v.choice2_player_id)}</td>
+                            <td>${escapeHtml(v.profiles?.name)}</td>
+                            <td>${escapeHtml(playerName(v.choice1_player_id))}</td>
+                            <td>${escapeHtml(playerName(v.choice2_player_id))}</td>
                             <td>
                                 <button class="admin-btn" data-edit-favourite="${v.id}">Edit</button>
                                 <button class="admin-btn" data-delete-favourite="${v.id}">Delete</button>
@@ -130,7 +131,7 @@ export async function renderVotingAdmin(eventId) {
                         <ul class="unpaired-list">
                             ${missingFavourite.map(p => `
                                 <li>
-                                    ${p.name}
+                                    ${escapeHtml(p.name)}
                                     <button class="admin-btn" data-add-favourite="${p.id}" style="margin-left:10px;">
                                         Add Vote
                                     </button>
@@ -215,7 +216,7 @@ async function openCoolestModal(id, players, eventId, preselectVoterId = null) {
         <select id="vote-voter">
             ${players.map(p => `
                 <option value="${p.id}" ${existing?.voter_id === p.id || preselectVoterId === p.id ? "selected" : ""}>
-                    ${p.name}
+                    ${escapeHtml(p.name)}
                 </option>
             `).join("")}
         </select>
@@ -224,7 +225,7 @@ async function openCoolestModal(id, players, eventId, preselectVoterId = null) {
         <select id="vote-r1">
             ${players.map(p => `
                 <option value="${p.id}" ${existing?.rank1_player_id === p.id ? "selected" : ""}>
-                    ${p.name}
+                    ${escapeHtml(p.name)}
                 </option>
             `).join("")}
         </select>
@@ -233,7 +234,7 @@ async function openCoolestModal(id, players, eventId, preselectVoterId = null) {
         <select id="vote-r2">
             ${players.map(p => `
                 <option value="${p.id}" ${existing?.rank2_player_id === p.id ? "selected" : ""}>
-                    ${p.name}
+                    ${escapeHtml(p.name)}
                 </option>
             `).join("")}
         </select>
@@ -242,7 +243,7 @@ async function openCoolestModal(id, players, eventId, preselectVoterId = null) {
         <select id="vote-r3">
             ${players.map(p => `
                 <option value="${p.id}" ${existing?.rank3_player_id === p.id ? "selected" : ""}>
-                    ${p.name}
+                    ${escapeHtml(p.name)}
                 </option>
             `).join("")}
         </select>
@@ -298,7 +299,7 @@ async function openFavouriteModal(id, players, eventId, preselectVoterId = null)
         <select id="vote-voter">
             ${players.map(p => `
                 <option value="${p.id}" ${existing?.voter_id === p.id || preselectVoterId === p.id ? "selected" : ""}>
-                    ${p.name}
+                    ${escapeHtml(p.name)}
                 </option>
             `).join("")}
         </select>
@@ -307,7 +308,7 @@ async function openFavouriteModal(id, players, eventId, preselectVoterId = null)
         <select id="vote-c1">
             ${players.map(p => `
                 <option value="${p.id}" ${existing?.choice1_player_id === p.id ? "selected" : ""}>
-                    ${p.name}
+                    ${escapeHtml(p.name)}
                 </option>
             `).join("")}
         </select>
@@ -316,7 +317,7 @@ async function openFavouriteModal(id, players, eventId, preselectVoterId = null)
         <select id="vote-c2">
             ${players.map(p => `
                 <option value="${p.id}" ${existing?.choice2_player_id === p.id ? "selected" : ""}>
-                    ${p.name}
+                    ${escapeHtml(p.name)}
                 </option>
             `).join("")}
         </select>

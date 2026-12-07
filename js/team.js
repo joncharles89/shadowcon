@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { escapeHtml } from '/js/utils.js';
 
 function toTitleCase(str) {
   return str.replace(
@@ -52,7 +53,7 @@ export async function initTeamPage() {
         kalla: "Kalla's Strike Force"
     };
 
-    teamMessage.innerHTML = `<h1>${toTitleCase(teamNames[team])}</h1>`;
+    teamMessage.innerHTML = `<h1>${escapeHtml(toTitleCase(teamNames[team] || profile.team_name))}</h1>`;
     teamMessage.style.color = "#c7a96b";
 
     const teamImages = {
@@ -70,7 +71,7 @@ export async function initTeamPage() {
 
     teamImageWrapper.innerHTML = `
         <img src="${imgSrc}" 
-             alt="Team ${team}" 
+             alt="Team ${escapeHtml(team)}" 
              style="max-height:150px;">
     `;
 }

@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { escapeHtml } from '/js/utils.js';
 import { getUser, logout } from '/js/auth.js';
 
 const currentEventId = "369a1d4a-283f-41d6-bfc2-f83cee4b7818"; 
@@ -46,22 +47,22 @@ export async function loadProfile() {
             <h1>Your Profile</h1>
 
             <div class="profile-field">
-                <strong>Email:</strong><br>${user.email}
+                <strong>Email:</strong><br>${escapeHtml(user.email)}
             </div>
 
             ${profileData ? `
                 <div class="profile-field">
-                    <strong>Name:</strong><br>${profileData.name || "(none set)"}
+                    <strong>Name:</strong><br>${escapeHtml(profileData.name || "(none set)")}
                 </div>
 
                 <div class="profile-field">
-                    <strong>Army:</strong><br>${profileData.army_name || "(none set)"}
+                    <strong>Army:</strong><br>${escapeHtml(profileData.army_name || "(none set)")}
                 </div>
 
                 ${profileData.team_name ? `
                     <a href="/pages/team.html" style="text-decoration:none; color:inherit;">
                         <div class="team-button">
-                            <strong>Team:</strong><br>${profileData.team_name}
+                            <strong>Team:</strong><br>${escapeHtml(profileData.team_name)}
                         </div>
                     </a>
                 ` : `

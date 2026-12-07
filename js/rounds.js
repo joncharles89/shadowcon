@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { escapeHtml } from '/js/utils.js';
 import { getUser } from '/js/auth.js';
 import { checkIfAdmin } from '/js/auth.js';
 
@@ -400,7 +401,7 @@ async function renderImpersonationDropdown(eventId) {
             <select id="impersonateSelect" class="admin-select">
                 <option value="">— Select a player —</option>
                 ${players.map(p => `
-                    <option value="${p.id}">${p.name}</option>
+                    <option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>
                 `).join("")}
             </select>
         </div>
@@ -412,15 +413,6 @@ async function renderImpersonationDropdown(eventId) {
             window.impersonatedUserId = impersonatedId;
             await loadEventInfo(); // reload page using impersonated user
         });
-}
-
-function escapeHtml(value) {
-    return String(value)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
 }
 
 loadEventInfo();

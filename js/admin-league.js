@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { escapeHtml } from '/js/utils.js';
 
 export async function renderLeagueAdmin(eventId) {
     const root = document.getElementById("league-admin");
@@ -38,7 +39,7 @@ export async function renderLeagueAdmin(eventId) {
                     <tbody>
                         ${coolest.map(row => `
                             <tr>
-                                <td>${row.name}</td>
+                                <td>${escapeHtml(row.name)}</td>
                                 <td>${row.rank1}</td>
                                 <td>${row.rank2}</td>
                                 <td>${row.rank3}</td>
@@ -66,7 +67,7 @@ export async function renderLeagueAdmin(eventId) {
                     <tbody>
                         ${favourite.map(row => `
                             <tr>
-                                <td>${row.name}</td>
+                                <td>${escapeHtml(row.name)}</td>
                                 <td>${row.votecount}</td>
                             </tr>
                         `).join("")}

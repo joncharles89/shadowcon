@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { escapeHtml } from '/js/utils.js';
 import { openModal, closeModal } from '/js/admin-modal.js';
 
 export async function renderPlayersAdmin() {
@@ -32,9 +33,9 @@ export async function renderPlayersAdmin() {
             <tbody>
                 ${players.map(p => `
                     <tr>
-                        <td>${p.name}</td>
-                        <td>${p.army_name || "-"}</td>
-                        <td>${teamMap.get(p.team_id) || "-"}</td>
+                        <td>${escapeHtml(p.name)}</td>
+                        <td>${escapeHtml(p.army_name || "-")}</td>
+                        <td>${escapeHtml(teamMap.get(p.team_id) || "-")}</td>
                         <td>${p.enabled ? "Yes" : "No"}</td>
                         <td>
                             <button class="admin-btn" data-edit="${p.id}">Edit</button>
@@ -58,17 +59,17 @@ function openPlayerEditModal(playerId, players, teams) {
     const player = players.find(p => p.id === playerId);
 
     const teamOptions = teams
-        .map(t => `<option value="${t.id}" ${t.id === player.team_id ? "selected" : ""}>${t.name}</option>`)
+        .map(t => `<option value="${t.id}" ${t.id === player.team_id ? "selected" : ""}>${escapeHtml(t.name)}</option>`)
         .join("");
 
     openModal(`
         <h3>Edit Player</h3>
 
         <label>Name</label>
-        <input id="edit-name" type="text" value="${player.name}">
+        <input id="edit-name" type="text" value="${escapeHtml(player.name)}">
 
         <label>Army</label>
-        <input id="edit-army" type="text" value="${player.army_name || ""}">
+        <input id="edit-army" type="text" value="${escapeHtml(player.army_name || "")}">
 
         <label>Team</label>
         <select id="edit-team">

@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { escapeHtml } from '/js/utils.js';
 
 const TEAM_ICONS = {
     "Emperor": "/img/factions/TriadWhite.svg",
@@ -171,12 +172,12 @@ async function renderTables(eventId, roundNumber) {
         const swing2 = p.p2_scoreswing > 0 ? ` <span class="score-swing">+${p.p2_scoreswing.toFixed(0)}</span>` : "";
 
         entry.innerHTML = `
-            <span class="table-entry-title">${p.table_number} - ${p.table_name}</span>
+            <span class="table-entry-title">${p.table_number} - ${escapeHtml(p.table_name)}</span>
             <span class="table-col swing">${swing1 || ""}</span>
             <img class="team-icon-small" src="${getTeamIcon(p.player1_team)}">
-            <span class="table-col player2">${p.player1_name}</span>
+            <span class="table-col player2">${escapeHtml(p.player1_name)}</span>
             <span class="vs-text">vs</span>
-            <span class="table-col player2">${p.player2_name}</span>
+            <span class="table-col player2">${escapeHtml(p.player2_name)}</span>
             <img class="team-icon-small" src="${getTeamIcon(p.player2_team)}">
             <span class="table-col swing">${swing2 || ""}</span>
         `;
@@ -327,7 +328,7 @@ async function renderSwingScoreboard(eventId, roundNumber, targetId = "swing-sco
         regionDiv.innerHTML = `
             <div class="swing-region-name">
                 <img src="${getRegionIcon(region.region)}" class="swing-region-icon">
-                ${region.region}
+                ${escapeHtml(region.region)}
                 <img class="swing-region-icon placeholder-icon" alt="">
             </div>
 

@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { escapeHtml } from '/js/utils.js';
 import { openModal, closeModal } from '/js/admin-modal.js';
 import { buildHistory, validatePairing, getValidOpponents } from '/js/pairing-rules.js';
 
@@ -115,16 +116,16 @@ export async function renderPairingsTable(eventId, roundNumber) {
             <tbody>
                 ${pairings.map(p => `
                     <tr>
-                        <td>${p.table_number} - ${p.table_name}</td>
+                        <td>${p.table_number} - ${escapeHtml(p.table_name)}</td>
 
                         <td>
                             <img class="team-icon-small" src="${getTeamIcon(p.player1_team)}">
-                            ${p.player1_name || "?"}
+                            ${escapeHtml(p.player1_name || "?")}
                         </td>
 
                         <td>
                             <img class="team-icon-small" src="${getTeamIcon(p.player2_team)}">
-                            ${p.player2_name || "?"}
+                            ${escapeHtml(p.player2_name || "?")}
                         </td>
 
                         <td>${p.player1_score ?? 0} / ${p.player2_score ?? 0}</td>
@@ -186,7 +187,7 @@ export async function renderPairingsTable(eventId, roundNumber) {
                     return `
                         <li>
                             <img class="team-icon-small" src="${getTeamIcon(teamName)}">
-                            ${p.name}
+                            ${escapeHtml(p.name)}
                         </li>
                     `;
                 }).join("")}
@@ -225,12 +226,12 @@ export async function showCreatePairingModal(eventId, roundNumber) {
 
         <label>Table</label>
         <select id="create-table">
-            ${tables.map(t => `<option value="${t.id}">${t.name} (${t.number})</option>`).join("")}
+            ${tables.map(t => `<option value="${t.id}">${escapeHtml(t.name)} (${t.number})</option>`).join("")}
         </select>
 
         <label>Player 1</label>
         <select id="create-player1">
-            ${players.map(p => `<option value="${p.id}">${p.name}</option>`).join("")}
+            ${players.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("")}
         </select>
 
         <label>Player 2</label>
@@ -256,7 +257,7 @@ export async function showCreatePairingModal(eventId, roundNumber) {
         const validOpponents = getValidOpponents(p1, players, tableNumber, opponentHistory, tableHistory);
 
         p2Select.innerHTML = validOpponents
-            .map(p => `<option value="${p.id}">${p.name}</option>`)
+            .map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`)
             .join("");
     }
 
@@ -334,12 +335,12 @@ export async function showEditPairingModal(pairingId, eventId, roundNumber) {
 
         <label>Table</label>
         <select id="edit-table">
-            ${tables.map(t => `<option value="${t.id}">${t.name} (${t.number})</option>`).join("")}
+            ${tables.map(t => `<option value="${t.id}">${escapeHtml(t.name)} (${t.number})</option>`).join("")}
         </select>
 
         <label>Player 1</label>
         <select id="edit-player1">
-            ${players.map(p => `<option value="${p.id}">${p.name}</option>`).join("")}
+            ${players.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("")}
         </select>
 
         <label>Player 2</label>
@@ -382,7 +383,7 @@ export async function showEditPairingModal(pairingId, eventId, roundNumber) {
         const validOpponents = getValidOpponents(p1, players, tableNumber, opponentHistory, tableHistory);
 
         p2Select.innerHTML = validOpponents
-            .map(p => `<option value="${p.id}">${p.name}</option>`)
+            .map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`)
             .join("");
 
         if (validOpponents.some(p => p.id === pairing.player2_id)) {
@@ -444,19 +445,19 @@ function showAutoPairPreviewModal(
     const rows = previewPairings.map((p, i) => {
         const conflicts = conflictList[i];
         const conflictHtml = conflicts.length
-            ? `<ul class="conflict-warnings">${conflicts.map(c => `<li>${c}</li>`).join("")}</ul>`
+            ? `<ul class="conflict-warnings">${conflicts.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`
             : `<span class="no-conflicts">No conflicts</span>`;
 
         return `
             <tr>
-                <td>${p.table_name} ${p.table_number}</td>
+                <td>${escapeHtml(p.table_name)} ${p.table_number}</td>
                 <td>
                     <img class="team-icon-small" src="${getTeamIcon(p.player1_team)}">
-                    ${p.player1_name}
+                    ${escapeHtml(p.player1_name)}
                 </td>
                 <td>
                     <img class="team-icon-small" src="${getTeamIcon(p.player2_team)}">
-                    ${p.player2_name}
+                    ${escapeHtml(p.player2_name)}
                 </td>
                 <td>${conflictHtml}</td>
             </tr>
@@ -493,7 +494,7 @@ function showAutoPairPreviewModal(
                 ${unpaired.map(p => `
                     <li>
                         <img class="team-icon-small" src="${getTeamIcon(p.teams?.name || null)}">
-                        ${p.name}
+                        ${escapeHtml(p.name)}
                     </li>
                 `).join("")}
             </ul>

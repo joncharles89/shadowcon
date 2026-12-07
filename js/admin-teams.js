@@ -1,4 +1,5 @@
 import { supabase } from '/js/supabaseClient.js';
+import { escapeHtml } from '/js/utils.js';
 import { openModal, closeModal } from '/js/admin-modal.js';
 
 export async function renderTeamsAdmin() {
@@ -25,7 +26,7 @@ export async function renderTeamsAdmin() {
             <tbody>
                 ${teams.map(t => `
                     <tr>
-                        <td>${t.name}</td>
+                        <td>${escapeHtml(t.name)}</td>
                         <td>
                             <button class="admin-btn" data-edit="${t.id}">Edit</button>
                         </td>
@@ -53,7 +54,7 @@ function openTeamEditModal(teamId, teams) {
         <h3>${teamId ? "Edit Team" : "Create Team"}</h3>
 
         <label>Team Name</label>
-        <input id="team-name" type="text" value="${team.name}">
+        <input id="team-name" type="text" value="${escapeHtml(team.name)}">
 
         <div class="admin-modal-buttons">
             <button class="admin-modal-btn" id="cancelModal">Cancel</button>
