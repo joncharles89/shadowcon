@@ -283,6 +283,9 @@ export async function showCreatePairingModal(eventId, roundNumber) {
             return;
         }
 
+        const saveBtn = document.getElementById("saveCreatePairing");
+        saveBtn.disabled = true; // stop double-clicks creating duplicates
+
         const { error: insertError } = await supabase.from("event_pairings").insert({
             event_id: eventId,
             round_number: roundNumber,
@@ -292,7 +295,10 @@ export async function showCreatePairingModal(eventId, roundNumber) {
             player2_id: player2.id
         });
 
-        if (reportError(insertError, "create the pairing")) return;
+        if (reportError(insertError, "create the pairing")) {
+            saveBtn.disabled = false;
+            return;
+        }
 
         closeModal();
         renderPairingsTable(eventId, roundNumber);
@@ -411,6 +417,9 @@ export async function showEditPairingModal(pairingId, eventId, roundNumber) {
             return;
         }
 
+        const saveBtn = document.getElementById("saveEditPairing");
+        saveBtn.disabled = true;
+
         const { error: updateError } = await supabase
             .from("event_pairings")
             .update({
@@ -424,7 +433,10 @@ export async function showEditPairingModal(pairingId, eventId, roundNumber) {
             })
             .eq("id", pairingId);
 
-        if (reportError(updateError, "save the pairing")) return;
+        if (reportError(updateError, "save the pairing")) {
+            saveBtn.disabled = false;
+            return;
+        }
 
         closeModal();
         renderPairingsTable(eventId, roundNumber);
@@ -548,8 +560,14 @@ function showAutoPairPreviewModal(
             player2_id: p.player2_id
         }));
 
+        const confirmBtn = document.getElementById("confirmAutoPair");
+        confirmBtn.disabled = true;
+
         const { error } = await supabase.from("event_pairings").insert(cleanPairings);
-        if (reportError(error, "save the auto-pairings")) return;
+        if (reportError(error, "save the auto-pairings")) {
+            confirmBtn.disabled = false;
+            return;
+        }
         closeModal();
         renderPairingsTable(eventId, roundNumber);
     };
